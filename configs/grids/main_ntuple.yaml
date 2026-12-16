@@ -1,0 +1,17 @@
+# Main n-tuple grid: tuned-vs-tuned at a 500k-episode budget, with and without step-size
+# decay (x0.1 at 50% and 75%, as in Guei 2022). alpha per mode chosen from the step-size sweep:
+# sampled alpha = 0.2 (alpha = 0.4 plateaus), CET alpha = 0.4. max_cpu is re-read live.
+name: main
+max_mps: 0
+max_cpu: 4
+jobs:
+  - {config: configs/ntuple.yaml, name: nt_sampled_a0.2, cet: [none], seeds: [0, 1, 2, 3, 4], resource: cpu, priority: 5,
+     set: {alpha: 0.2, episodes: 500000, "eval_at": "[1000,2000,5000,10000,20000,50000,100000,200000,300000,400000,500000]", eval_games: 1000, final_games: 10000}}
+  - {config: configs/ntuple.yaml, name: nt_cetk2_a0.4, cet: [k2], seeds: [0, 1, 2, 3, 4], resource: cpu, priority: 5,
+     set: {alpha: 0.4, episodes: 500000, "eval_at": "[1000,2000,5000,10000,20000,50000,100000,200000,300000,400000,500000]", eval_games: 1000, final_games: 10000}}
+  - {config: configs/ntuple.yaml, name: nt_sampled_a0.2_decay, cet: [none], seeds: [0, 1, 2, 3, 4], resource: cpu, priority: 4,
+     set: {alpha: 0.2, "alpha_decay_at": "[0.5,0.75]", episodes: 500000, "eval_at": "[1000,2000,5000,10000,20000,50000,100000,200000,300000,400000,500000]", eval_games: 1000, final_games: 10000}}
+  - {config: configs/ntuple.yaml, name: nt_cetk2_a0.4_decay, cet: [k2], seeds: [0, 1, 2, 3, 4], resource: cpu, priority: 4,
+     set: {alpha: 0.4, "alpha_decay_at": "[0.5,0.75]", episodes: 500000, "eval_at": "[1000,2000,5000,10000,20000,50000,100000,200000,300000,400000,500000]", eval_games: 1000, final_games: 10000}}
+  - {config: configs/ntuple.yaml, name: nt_cetexact_a0.4, cet: [exact], seeds: [0, 1, 2], resource: cpu, priority: 3,
+     set: {alpha: 0.4, episodes: 500000, "eval_at": "[1000,2000,5000,10000,20000,50000,100000,200000,300000,400000,500000]", eval_games: 1000, final_games: 10000}}

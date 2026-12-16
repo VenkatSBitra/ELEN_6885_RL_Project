@@ -1,0 +1,16 @@
+# Why does the transformer body hurt the afterstate learner (tf_check: 4.6k vs 10-11k for the CNN at 3M moves)
+# while it helps DQN? Two checks, seed 0, sampled targets, same settings as tf_check otherwise.
+#   length: the transformer at its better rate (3e-5) for 10M moves instead of 3M. If it stays near 5k,
+#           the short run is not the reason.
+#   noise:  batch 2048 instead of 512 (4x less gradient noise per update), for the transformer and for the CNN.
+#           If the transformer gains much more than the CNN, noisy Monte Carlo targets are the likely reason.
+name: tf_afterstate_probe
+max_mps: 3
+max_cpu: 0
+jobs:
+  - {config: configs/afterstate.yaml, name: afterstate_tf_lr3e-5_10M, cet: [none], seeds: [0], resource: mps, priority: 9,
+     set: {arch: transformer, lr: 3.0e-5, lr_warmup: 2000, env_steps: 10000000, eval_every: 500000}}
+  - {config: configs/afterstate.yaml, name: afterstate_tf_lr3e-5_b2048, cet: [none], seeds: [0], resource: mps, priority: 8,
+     set: {arch: transformer, lr: 3.0e-5, lr_warmup: 2000, batch: 2048, env_steps: 3000000, eval_every: 500000}}
+  - {config: configs/afterstate.yaml, name: afterstate_cnn_b2048, cet: [none], seeds: [0], resource: mps, priority: 8,
+     set: {batch: 2048, env_steps: 3000000, eval_every: 500000}}

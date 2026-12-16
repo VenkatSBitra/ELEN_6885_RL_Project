@@ -1,0 +1,12 @@
+# Follow-up of ppo_pitch (2026-12-11): log2(1 + r) rewards lifted PPO from 7.6k to 11.6k at 10M moves (seed 0),
+# while gamma 0.999, lambda 0.99 and a smaller entropy bonus did not help. Two more seeds check the gain, then one
+# long run asks whether the better-posed PPO keeps improving (compare long_5080/ppo_long, raw rewards).
+# One job at a time (GPU memory). Analysis: scripts/ppo_pitch_table.py.
+name: ppo_logr_more
+max_mps: 1
+max_cpu: 0
+jobs:
+  - {config: configs/ppo.yaml, name: ppo_logr, cet: [none], seeds: [1, 2], resource: mps, priority: 9,
+     set: {reward: log, env_steps: 10000000, eval_every: 1000000}}
+  - {config: configs/ppo.yaml, name: ppo_logr_long, cet: [none], seeds: [0], resource: mps, priority: 5,
+     set: {reward: log, env_steps: 500000000, eval_every: 10000000, wall_hours: 6.0}}

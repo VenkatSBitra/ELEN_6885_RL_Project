@@ -1,0 +1,9 @@
+name: ntuple
+algo: ntuple
+alpha: 0.1
+alpha_decay_at: []
+episodes: 1000000
+block: 1000
+eval_every: 100000
+eval_games: 1000
+final_games: 10000

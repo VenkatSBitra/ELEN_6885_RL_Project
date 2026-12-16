@@ -1,0 +1,15 @@
+# Data-scaling test on the RTX 5080: is the deep RL gap a matter of data? Each deep algorithm trains with the same
+# settings as in Table 1, only much longer (20-100x more moves). DQN keeps its exploration schedule in absolute
+# moves (epsilon reaches 0.01 after 0.5M moves, as in the 5M run). If scores keep rising, data is the limit; if they
+# flatten far below the n-tuple networks, the learning signal is. Sampled targets, seed 0. wall_hours ends a run
+# cleanly (final evaluation + saved network) before the overnight window closes.
+name: long_5080
+max_mps: 3
+max_cpu: 0
+jobs:
+  - {config: configs/ppo.yaml, name: ppo_long, cet: [none], seeds: [0], resource: mps, priority: 9,
+     set: {env_steps: 500000000, eval_every: 10000000, wall_hours: 8.0}}
+  - {config: configs/afterstate.yaml, name: afterstate_aux_long, cet: [none], seeds: [0], resource: mps, priority: 9,
+     set: {encoding: onehot_aux, env_steps: 1000000000, eval_every: 5000000, wall_hours: 8.0}}
+  - {config: configs/dqn.yaml, name: dqn_long, cet: [none], seeds: [0], resource: mps, priority: 9,
+     set: {env_steps: 100000000, eps_frac: 0.005, eval_every: 5000000, wall_hours: 8.0}}

@@ -1,0 +1,19 @@
+# merge3 (Threes-style) full generalisation study, matched to the 2048 ext design. NOT launched by default.
+#   (a) step-size sweep, sampled vs chance-exact targets (2048: CET gain grows with alpha; stabilises large alpha);
+#   (b) TC (alpha 1.0, the biggest 2048 win) x {sampled, exact, val, pos} -- the channel test;
+#   (c) 8x6 patterns with TC +/- CET: moved to configs/grids/m3_8x6.yaml (6.4 GB RAM per run -> 2 at a time).
+# 1M episodes (4x6), 5 seeds. Pilot: configs/grids/m3_pilot.yaml.
+name: m3
+max_mps: 0
+max_cpu: 6
+jobs:
+  - {config: configs/merge3_ntuple.yaml, name: m3_tc, cet: [none, exact, val, pos], seeds: [0, 1, 2, 3, 4], resource: cpu, priority: 10,
+     set: {tc: true, alpha: 1.0, episodes: 1000000, eval_at: "[10000,50000,100000,200000,400000,600000,800000,1000000]", eval_games: 1000, final_games: 10000}}
+  - {config: configs/merge3_ntuple.yaml, name: m3_a0.05, cet: [none, exact], seeds: [0, 1, 2, 3, 4], resource: cpu, priority: 9,
+     set: {alpha: 0.05, episodes: 1000000, eval_at: "[10000,50000,100000,200000,400000,600000,800000,1000000]", eval_games: 1000, final_games: 10000}}
+  - {config: configs/merge3_ntuple.yaml, name: m3_a0.1, cet: [none, exact], seeds: [0, 1, 2, 3, 4], resource: cpu, priority: 9,
+     set: {alpha: 0.1, episodes: 1000000, eval_at: "[10000,50000,100000,200000,400000,600000,800000,1000000]", eval_games: 1000, final_games: 10000}}
+  - {config: configs/merge3_ntuple.yaml, name: m3_a0.2, cet: [none, exact], seeds: [0, 1, 2, 3, 4], resource: cpu, priority: 9,
+     set: {alpha: 0.2, episodes: 1000000, eval_at: "[10000,50000,100000,200000,400000,600000,800000,1000000]", eval_games: 1000, final_games: 10000}}
+  - {config: configs/merge3_ntuple.yaml, name: m3_a0.4, cet: [none, exact], seeds: [0, 1, 2, 3, 4], resource: cpu, priority: 8,
+     set: {alpha: 0.4, episodes: 1000000, eval_at: "[10000,50000,100000,200000,400000,600000,800000,1000000]", eval_games: 1000, final_games: 10000}}

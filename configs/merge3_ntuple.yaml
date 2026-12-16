@@ -1,0 +1,15 @@
+# merge3 (Threes-style sliding-merge game): hint-indexed n-tuple afterstate TD.
+# cet: none (sampled) | exact | val (value + next-hint channels) | pos (insertion-line channel)
+algo: merge3_ntuple
+name: merge3_ntuple
+alpha: 0.1
+alpha_decay_at: []
+episodes: 200000
+block: 1000
+eval_every: 50000
+eval_games: 1000
+final_games: 10000
+cet: none
+tc: false
+patterns: 4x6
+seed: 0

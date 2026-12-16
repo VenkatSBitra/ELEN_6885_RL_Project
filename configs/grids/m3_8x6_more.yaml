@@ -1,0 +1,8 @@
+# Seeds 3-4 for the merge3 8x6 TC +/- CET runs (5 seeds total for the CET-under-search comparison).
+# Same output tree as m3.yaml (results/runs/m3/...). 4 hint classes x 8 x 16^6 floats x (W, E, A) = 6.4 GB per run.
+name: m3
+max_mps: 0
+max_cpu: 2
+jobs:
+  - {config: configs/merge3_ntuple.yaml, name: m3_tc_8x6, cet: [none, exact], seeds: [3, 4], resource: cpu, priority: 7,
+     set: {tc: true, alpha: 1.0, patterns: 8x6, episodes: 1000000, eval_at: "[10000,50000,100000,200000,400000,600000,800000,1000000]", eval_games: 1000, final_games: 10000}}

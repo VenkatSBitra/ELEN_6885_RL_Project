@@ -1,0 +1,11 @@
+# Retrain n-tuple seeds whose weights stayed on the Mac (same settings as main_ntuple.yaml / ext.yaml). numba runs
+# are bit-identical across machines, so these reproduce the Mac runs (check final.json against results/runs/main
+# and results/runs/ext). Used by scripts/sibling_consistency.py for more seed pairs.
+name: nt_seeds_5080
+max_mps: 0
+max_cpu: 4
+jobs:
+  - {config: configs/ntuple.yaml, name: nt_sampled_a0.2_decay, cet: [none], seeds: [2, 3, 4], resource: cpu, priority: 5,
+     set: {alpha: 0.2, "alpha_decay_at": "[0.5,0.75]", episodes: 500000, "eval_at": "[1000,2000,5000,10000,20000,50000,100000,200000,300000,400000,500000]", eval_games: 1000, final_games: 10000}}
+  - {config: configs/ntuple.yaml, name: tc_a1.0, cet: [k2], seeds: [2], resource: cpu, priority: 6,
+     set: {alpha: 1.0, tc: true, episodes: 500000, eval_at: '[1000,2000,5000,10000,20000,50000,100000,200000,300000,400000,500000]', eval_games: 1000, final_games: 10000}}

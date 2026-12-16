@@ -1,0 +1,29 @@
+# State-representation / architecture study for the deep afterstate learner (MC targets, lam = 1).
+# Everything else as configs/afterstate.yaml; 3M env steps, 2 seeds per variant. ~1M parameters
+# in every variant (transformer 0.8M). Encodings: src/g2048/encode.py; torsos: src/g2048/agents/nets.py.
+#   onehot (baseline) | log2 scalar | binary 4-bit | rank-relative (+ |max| plane) | onehot + aux planes
+#   cnn (1x2/2x1 baseline) | mlp | transformer over 16 cell tokens
+#   D4 handling: augmentation (baseline) | none | symmetrised (invariant) value
+# max_mps is re-read live by run_grid.py.
+name: representation
+max_mps: 3
+max_cpu: 0
+jobs:
+  - {config: configs/afterstate.yaml, name: rep_onehot_cnn, cet: [none], seeds: [0, 1], resource: mps, priority: 9,
+     set: {env_steps: 3000000, eval_every: 500000}}
+  - {config: configs/afterstate.yaml, name: rep_rank_cnn, cet: [none], seeds: [0, 1], resource: mps, priority: 8,
+     set: {env_steps: 3000000, eval_every: 500000, encoding: rank}}
+  - {config: configs/afterstate.yaml, name: rep_aux_cnn, cet: [none], seeds: [0, 1], resource: mps, priority: 8,
+     set: {env_steps: 3000000, eval_every: 500000, encoding: onehot_aux}}
+  - {config: configs/afterstate.yaml, name: rep_onehot_tf, cet: [none], seeds: [0, 1], resource: mps, priority: 7,
+     set: {env_steps: 3000000, eval_every: 500000, arch: transformer}}
+  - {config: configs/afterstate.yaml, name: rep_onehot_sym, cet: [none], seeds: [0, 1], resource: mps, priority: 7,
+     set: {env_steps: 3000000, eval_every: 500000, symmetrize: true, augment: false}}
+  - {config: configs/afterstate.yaml, name: rep_onehot_mlp, cet: [none], seeds: [0, 1], resource: mps, priority: 6,
+     set: {env_steps: 3000000, eval_every: 500000, arch: mlp}}
+  - {config: configs/afterstate.yaml, name: rep_log2_cnn, cet: [none], seeds: [0, 1], resource: mps, priority: 6,
+     set: {env_steps: 3000000, eval_every: 500000, encoding: log2}}
+  - {config: configs/afterstate.yaml, name: rep_binary_cnn, cet: [none], seeds: [0, 1], resource: mps, priority: 6,
+     set: {env_steps: 3000000, eval_every: 500000, encoding: binary}}
+  - {config: configs/afterstate.yaml, name: rep_onehot_noaug, cet: [none], seeds: [0, 1], resource: mps, priority: 5,
+     set: {env_steps: 3000000, eval_every: 500000, augment: false}}

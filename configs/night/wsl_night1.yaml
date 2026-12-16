@@ -1,0 +1,12 @@
+# Overnight plan on the WSL + RTX 5080 machine (2026-12-11). Starts after the tf_check grid has finished.
+#   uv run python scripts/night.py configs/night/wsl_night1.yaml --dry-run
+#   uv run python scripts/night.py configs/night/wsl_night1.yaml --hours 8.5
+# GPU jobs share the GPU by taking turns (total speed equals one job alone), so more slots only spread the
+# time. GPU memory must stay well below 16 GB (WSL spills to system RAM and stalls): 3 long CNN runs + 1 more job.
+name: wsl_night1
+hours: 8.5
+gpu_slots: 4
+cpu_slots: 0
+tasks:
+  - {name: long, grid: configs/grids/long_5080.yaml, est_h: 8.3}
+  - {name: tf_seeds, grid: configs/grids/tf_seeds.yaml, est_h: 0.4, max_concurrent: 1}

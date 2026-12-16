@@ -1,0 +1,21 @@
+# Is PPO held back by how the problem is posed to it? (question raised on 2026-12-11 after ppo_long reached only
+# 8.3k at 20M moves.) Each run changes one setting of configs/ppo.yaml, then all four together. 10M moves, seed 0,
+# sampled targets, RTX 5080. Baseline: tf_check/ppo_cnn (7.2k) and main/ppo (7.3k, 3 seeds).
+#   gamma 0.999   horizon about 1,000 moves instead of 100: losing the game becomes visible
+#   reward log    log2(1 + r) per move: large merges no longer dominate the signal
+#   ent 0.001     less entropy bonus: training games are played with fewer random moves
+#   lam 0.99      advantages look about 100 moves ahead instead of 17
+name: ppo_pitch
+max_mps: 1
+max_cpu: 0
+jobs:
+  - {config: configs/ppo.yaml, name: ppo_all4, cet: [none], seeds: [0], resource: mps, priority: 9,
+     set: {gamma: 0.999, reward: log, ent_coef: 0.001, lam: 0.99, env_steps: 10000000, eval_every: 1000000}}
+  - {config: configs/ppo.yaml, name: ppo_g0.999, cet: [none], seeds: [0], resource: mps, priority: 8,
+     set: {gamma: 0.999, env_steps: 10000000, eval_every: 1000000}}
+  - {config: configs/ppo.yaml, name: ppo_logr, cet: [none], seeds: [0], resource: mps, priority: 7,
+     set: {reward: log, env_steps: 10000000, eval_every: 1000000}}
+  - {config: configs/ppo.yaml, name: ppo_ent0.001, cet: [none], seeds: [0], resource: mps, priority: 7,
+     set: {ent_coef: 0.001, env_steps: 10000000, eval_every: 1000000}}
+  - {config: configs/ppo.yaml, name: ppo_lam0.99, cet: [none], seeds: [0], resource: mps, priority: 7,
+     set: {lam: 0.99, env_steps: 10000000, eval_every: 1000000}}

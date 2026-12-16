@@ -1,0 +1,10 @@
+# Main deep-learner grid: 3 seeds, at most 2 concurrent GPU jobs.
+name: main
+max_mps: 2
+max_cpu: 0
+jobs:
+  - {config: configs/afterstate.yaml, cet: [none], seeds: [0, 1, 2], resource: mps, priority: 5}
+  - {config: configs/dqn.yaml, cet: [none, exact], seeds: [0, 1, 2], resource: mps, priority: 4}
+  - {config: configs/ppo.yaml, cet: [none, exact], seeds: [0, 1, 2], resource: mps, priority: 4,
+     set: {env_steps: 10000000, eval_every: 1000000}}
+  - {config: configs/ddqn_plus.yaml, cet: [none, exact], seeds: [0, 1, 2], resource: mps, priority: 3}

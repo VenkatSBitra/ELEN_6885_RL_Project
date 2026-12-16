@@ -1,0 +1,17 @@
+# Extended study (round 3): follow-ups after ext/ext2.
+#  * chance steering + CET diverged at alpha 0.4 (all 6 runs). Is it steering or the step size?
+#    -> CET-K2 at alpha 0.2 with and without steering (same seeds).
+#  * strongest recipe: 8x6 patterns (+10.6%) x temporal coherence (+67-72%), sampled vs CET-K2, 1M episodes.
+name: ext3
+max_mps: 0
+max_cpu: 5
+jobs:
+  - {config: configs/ntuple.yaml, name: steer2_cet_a0.2_adv0.05, cet: [k2], seeds: [0, 1, 2], resource: cpu, priority: 9,
+     set: {alpha: 0.2, adv_spawn_p: 0.05, episodes: 500000,
+           eval_at: "[1000,2000,5000,10000,20000,50000,100000,200000,300000,400000,500000]", eval_games: 1000, final_games: 10000}}
+  - {config: configs/ntuple.yaml, name: steer2_cet_a0.2_adv0, cet: [k2], seeds: [0, 1, 2], resource: cpu, priority: 9,
+     set: {alpha: 0.2, episodes: 500000,
+           eval_at: "[1000,2000,5000,10000,20000,50000,100000,200000,300000,400000,500000]", eval_games: 1000, final_games: 10000}}
+  - {config: configs/ntuple.yaml, name: best_8x6_tc_1M, cet: [k2, none], seeds: [0], resource: cpu, priority: 10,
+     set: {patterns: 8x6, tc: true, alpha: 1.0, episodes: 1000000,
+           eval_at: "[10000,50000,100000,200000,300000,400000,500000,600000,700000,800000,900000,1000000]", eval_games: 1000, final_games: 10000}}

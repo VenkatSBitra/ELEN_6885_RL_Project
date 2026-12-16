@@ -1,0 +1,9 @@
+# Extra seeds for the 2048 capacity/scale check (ext3 best_8x6_tc_1M had 1 seed: CET 269.6k vs sampled 270.2k).
+# Same output tree as ext3 (results/runs/ext3/best_8x6_tc_1M/<cet>/seed<k>); seed 0 is already done.
+name: ext3
+max_mps: 0
+max_cpu: 4
+jobs:
+  - {config: configs/ntuple.yaml, name: best_8x6_tc_1M, cet: [k2, none], seeds: [1, 2], resource: cpu, priority: 10,
+     set: {patterns: 8x6, tc: true, alpha: 1.0, episodes: 1000000,
+           eval_at: "[10000,50000,100000,200000,300000,400000,500000,600000,700000,800000,900000,1000000]", eval_games: 1000, final_games: 10000}}

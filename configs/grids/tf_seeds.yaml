@@ -1,0 +1,26 @@
+# Follow-up of tf_check (same settings): more seeds for the transformer body and for the CNN baselines on the same
+# machine, plus the two PPO transformer runs of tf_check that were stopped (GPU memory overload on 2026-12-11).
+# DQN / DDQN+ / PPO use the learning rate that was clearly better in tf_check at 1M+ moves; the afterstate learner
+# keeps both rates. Analysis: scripts/tf_check_table.py (reads tf_check and tf_seeds).
+name: tf_seeds
+max_mps: 1
+max_cpu: 0
+jobs:
+  - {config: configs/ppo.yaml, name: ppo_tf_lr2.5e-4, cet: [none], seeds: [0, 1, 2], resource: mps, priority: 9,
+     set: {arch: transformer, lr: 2.5e-4, lr_warmup: 300, env_steps: 10000000, eval_every: 1000000}}
+  - {config: configs/ppo.yaml, name: ppo_tf_lr1e-4, cet: [none], seeds: [0], resource: mps, priority: 8,
+     set: {arch: transformer, lr: 1.0e-4, lr_warmup: 300, env_steps: 10000000, eval_every: 1000000}}
+  - {config: configs/dqn.yaml, name: dqn_tf_lr1e-4, cet: [none], seeds: [1, 2], resource: mps, priority: 8,
+     set: {arch: transformer, lr: 1.0e-4, lr_warmup: 2000}}
+  - {config: configs/ddqn_plus.yaml, name: ddqn_plus_tf_lr1e-4, cet: [none], seeds: [1, 2], resource: mps, priority: 8,
+     set: {arch: transformer, lr: 1.0e-4, lr_warmup: 2000}}
+  - {config: configs/afterstate.yaml, name: afterstate_tf_lr1e-4, cet: [none], seeds: [1, 2], resource: mps, priority: 7,
+     set: {arch: transformer, lr: 1.0e-4, lr_warmup: 2000, env_steps: 3000000, eval_every: 500000}}
+  - {config: configs/afterstate.yaml, name: afterstate_tf_lr3e-5, cet: [none], seeds: [1, 2], resource: mps, priority: 7,
+     set: {arch: transformer, lr: 3.0e-5, lr_warmup: 2000, env_steps: 3000000, eval_every: 500000}}
+  - {config: configs/dqn.yaml, name: dqn_cnn, cet: [none], seeds: [1, 2], resource: mps, priority: 6}
+  - {config: configs/ddqn_plus.yaml, name: ddqn_plus_cnn, cet: [none], seeds: [1, 2], resource: mps, priority: 6}
+  - {config: configs/ppo.yaml, name: ppo_cnn, cet: [none], seeds: [1, 2], resource: mps, priority: 6,
+     set: {env_steps: 10000000, eval_every: 1000000}}
+  - {config: configs/afterstate.yaml, name: afterstate_cnn, cet: [none], seeds: [1, 2], resource: mps, priority: 6,
+     set: {env_steps: 3000000, eval_every: 500000}}

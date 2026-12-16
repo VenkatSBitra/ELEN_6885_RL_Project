@@ -1,0 +1,21 @@
+# PPO with the games and the whole training loop on the GPU (src/g2048/agents/ppo_gpu.py, env/torch_env.py).
+# Same algorithm and settings as configs/ppo.yaml (Table 1). Only the data path differs: 4096 games at once,
+# 32 moves each per iteration, minibatches of 4096 positions (as 256 x 128 / 8 in ppo.yaml), 4 epochs.
+name: ppo_gpu
+algo: ppo_gpu
+gamma: 0.99
+lam: 0.95
+lr: 2.5e-4
+n_envs: 4096
+rollout: 32
+epochs: 4
+minibatch_size: 4096
+clip: 0.2
+ent_coef: 0.01
+vf_coef: 0.5
+filters: 64
+hidden: 256
+env_steps: 10000000
+eval_every: 1000000
+eval_games: 200
+final_games: 1000

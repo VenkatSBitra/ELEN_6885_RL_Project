@@ -1,0 +1,37 @@
+# Transformer body for DQN / DDQN+ / PPO (and a re-tuned afterstate transformer), quick check.
+# Question: does attention over the 16 cells (TransformerTorso in nets.py) beat the CNN body?
+# Same configs and move budgets as the CNN runs (Table 1: DQN and DDQN+ 5M moves, PPO 10M; the afterstate
+# rows use Table 14's 3M budget). Only the body changes. The transformer gets 2 learning rates and a linear
+# warm-up (about 3% of the optimizer steps); the CNN keeps its original settings. Sampled targets (cet none),
+# as in Table 1. Seed 0 only; if a transformer looks promising, run more seeds at its better rate.
+# The *_cnn runs repeat the CNN baselines on this machine (RTX 5080), so both bodies ran on the same hardware.
+# Compare at equal moves; wall-clock hours here are not comparable with the M4 Pro numbers in the report.
+# max_mps is re-read live by run_grid.py (here it means concurrent GPU jobs).
+name: tf_check
+max_mps: 3
+max_cpu: 0
+jobs:
+  # transformer body, d=128, 2 layers, 4 heads (0.8M parameters vs 1.0M for the CNN)
+  - {config: configs/dqn.yaml, name: dqn_tf_lr1e-4, cet: [none], seeds: [0], resource: mps, priority: 9,
+     set: {arch: transformer, lr: 1.0e-4, lr_warmup: 2000}}
+  - {config: configs/dqn.yaml, name: dqn_tf_lr3e-5, cet: [none], seeds: [0], resource: mps, priority: 9,
+     set: {arch: transformer, lr: 3.0e-5, lr_warmup: 2000}}
+  - {config: configs/ddqn_plus.yaml, name: ddqn_plus_tf_lr1e-4, cet: [none], seeds: [0], resource: mps, priority: 9,
+     set: {arch: transformer, lr: 1.0e-4, lr_warmup: 2000}}
+  - {config: configs/ddqn_plus.yaml, name: ddqn_plus_tf_lr3e-5, cet: [none], seeds: [0], resource: mps, priority: 9,
+     set: {arch: transformer, lr: 3.0e-5, lr_warmup: 2000}}
+  - {config: configs/ppo.yaml, name: ppo_tf_lr2.5e-4, cet: [none], seeds: [0], resource: mps, priority: 8,
+     set: {arch: transformer, lr: 2.5e-4, lr_warmup: 300, env_steps: 10000000, eval_every: 1000000}}
+  - {config: configs/ppo.yaml, name: ppo_tf_lr1e-4, cet: [none], seeds: [0], resource: mps, priority: 8,
+     set: {arch: transformer, lr: 1.0e-4, lr_warmup: 300, env_steps: 10000000, eval_every: 1000000}}
+  - {config: configs/afterstate.yaml, name: afterstate_tf_lr1e-4, cet: [none], seeds: [0], resource: mps, priority: 7,
+     set: {arch: transformer, lr: 1.0e-4, lr_warmup: 2000, env_steps: 3000000, eval_every: 500000}}
+  - {config: configs/afterstate.yaml, name: afterstate_tf_lr3e-5, cet: [none], seeds: [0], resource: mps, priority: 7,
+     set: {arch: transformer, lr: 3.0e-5, lr_warmup: 2000, env_steps: 3000000, eval_every: 500000}}
+  # CNN baselines repeated on this machine (original settings)
+  - {config: configs/dqn.yaml, name: dqn_cnn, cet: [none], seeds: [0], resource: mps, priority: 5}
+  - {config: configs/ddqn_plus.yaml, name: ddqn_plus_cnn, cet: [none], seeds: [0], resource: mps, priority: 5}
+  - {config: configs/ppo.yaml, name: ppo_cnn, cet: [none], seeds: [0], resource: mps, priority: 5,
+     set: {env_steps: 10000000, eval_every: 1000000}}
+  - {config: configs/afterstate.yaml, name: afterstate_cnn, cet: [none], seeds: [0], resource: mps, priority: 5,
+     set: {env_steps: 3000000, eval_every: 500000}}

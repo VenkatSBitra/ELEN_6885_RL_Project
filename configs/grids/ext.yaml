@@ -1,0 +1,301 @@
+# Extended study (round 2): spawn ratio, recovery restarts, chance steering, TC, optimistic init.
+# One resumable queue; analysis splits runs by name prefix (p4_*, rec_*, steer_*, tc_*, oi_*).
+# Baselines for 500k-episode n-tuple jobs live in results/runs/main/ (nt_sampled_a0.2[_decay], nt_cetk2_a0.4).
+# max_cpu / max_mps are re-read live by run_grid.py.
+name: ext
+max_mps: 1
+max_cpu: 6
+jobs:
+- config: configs/ntuple.yaml
+  name: p4_0.0_nt
+  cet: [none]
+  seeds: [0, 1, 2]
+  resource: cpu
+  priority: 9
+  set: {p4: 0.0, alpha: 0.2, episodes: 200000, eval_at: '[1000,5000,20000,50000,100000,150000,200000]', eval_games: 1000, final_games: 5000}
+- config: configs/ntuple.yaml
+  name: p4_0.0_nt
+  cet: [k2]
+  seeds: [0, 1, 2]
+  resource: cpu
+  priority: 9
+  set: {p4: 0.0, alpha: 0.4, episodes: 200000, eval_at: '[1000,5000,20000,50000,100000,150000,200000]', eval_games: 1000, final_games: 5000}
+- config: configs/ntuple.yaml
+  name: p4_0.1_nt
+  cet: [none]
+  seeds: [0, 1, 2]
+  resource: cpu
+  priority: 9
+  set: {p4: 0.1, alpha: 0.2, episodes: 200000, eval_at: '[1000,5000,20000,50000,100000,150000,200000]', eval_games: 1000, final_games: 5000}
+- config: configs/ntuple.yaml
+  name: p4_0.1_nt
+  cet: [k2]
+  seeds: [0, 1, 2]
+  resource: cpu
+  priority: 9
+  set: {p4: 0.1, alpha: 0.4, episodes: 200000, eval_at: '[1000,5000,20000,50000,100000,150000,200000]', eval_games: 1000, final_games: 5000}
+- config: configs/ntuple.yaml
+  name: p4_0.25_nt
+  cet: [none]
+  seeds: [0, 1, 2]
+  resource: cpu
+  priority: 9
+  set: {p4: 0.25, alpha: 0.2, episodes: 200000, eval_at: '[1000,5000,20000,50000,100000,150000,200000]', eval_games: 1000, final_games: 5000}
+- config: configs/ntuple.yaml
+  name: p4_0.25_nt
+  cet: [k2]
+  seeds: [0, 1, 2]
+  resource: cpu
+  priority: 9
+  set: {p4: 0.25, alpha: 0.4, episodes: 200000, eval_at: '[1000,5000,20000,50000,100000,150000,200000]', eval_games: 1000, final_games: 5000}
+- config: configs/ntuple.yaml
+  name: p4_0.5_nt
+  cet: [none]
+  seeds: [0, 1, 2]
+  resource: cpu
+  priority: 9
+  set: {p4: 0.5, alpha: 0.2, episodes: 200000, eval_at: '[1000,5000,20000,50000,100000,150000,200000]', eval_games: 1000, final_games: 5000}
+- config: configs/ntuple.yaml
+  name: p4_0.5_nt
+  cet: [k2]
+  seeds: [0, 1, 2]
+  resource: cpu
+  priority: 9
+  set: {p4: 0.5, alpha: 0.4, episodes: 200000, eval_at: '[1000,5000,20000,50000,100000,150000,200000]', eval_games: 1000, final_games: 5000}
+- config: configs/ntuple.yaml
+  name: p4_0.75_nt
+  cet: [none]
+  seeds: [0, 1, 2]
+  resource: cpu
+  priority: 9
+  set: {p4: 0.75, alpha: 0.2, episodes: 200000, eval_at: '[1000,5000,20000,50000,100000,150000,200000]', eval_games: 1000, final_games: 5000}
+- config: configs/ntuple.yaml
+  name: p4_0.75_nt
+  cet: [k2]
+  seeds: [0, 1, 2]
+  resource: cpu
+  priority: 9
+  set: {p4: 0.75, alpha: 0.4, episodes: 200000, eval_at: '[1000,5000,20000,50000,100000,150000,200000]', eval_games: 1000, final_games: 5000}
+- config: configs/ntuple.yaml
+  name: p4_1.0_nt
+  cet: [none]
+  seeds: [0, 1, 2]
+  resource: cpu
+  priority: 9
+  set: {p4: 1.0, alpha: 0.2, episodes: 200000, eval_at: '[1000,5000,20000,50000,100000,150000,200000]', eval_games: 1000, final_games: 5000}
+- config: configs/ntuple.yaml
+  name: p4_1.0_nt
+  cet: [k2]
+  seeds: [0, 1, 2]
+  resource: cpu
+  priority: 9
+  set: {p4: 1.0, alpha: 0.4, episodes: 200000, eval_at: '[1000,5000,20000,50000,100000,150000,200000]', eval_games: 1000, final_games: 5000}
+- config: configs/afterstate.yaml
+  name: p4_0.0_afterstate
+  cet: [none]
+  seeds: [0, 1]
+  resource: mps
+  priority: 5
+  set: {p4: 0.0, env_steps: 3000000, eval_every: 500000}
+- config: configs/ppo.yaml
+  name: p4_0.0_ppo
+  cet: [none]
+  seeds: [0, 1]
+  resource: mps
+  priority: 5
+  set: {p4: 0.0, env_steps: 5000000, eval_every: 500000}
+- config: configs/dqn.yaml
+  name: p4_0.0_dqn
+  cet: [none, exact]
+  seeds: [0, 1]
+  resource: mps
+  priority: 4
+  set: {p4: 0.0, env_steps: 3000000, eval_every: 500000}
+- config: configs/afterstate.yaml
+  name: p4_0.1_afterstate
+  cet: [none]
+  seeds: [0, 1]
+  resource: mps
+  priority: 5
+  set: {p4: 0.1, env_steps: 3000000, eval_every: 500000}
+- config: configs/ppo.yaml
+  name: p4_0.1_ppo
+  cet: [none]
+  seeds: [0, 1]
+  resource: mps
+  priority: 5
+  set: {p4: 0.1, env_steps: 5000000, eval_every: 500000}
+- config: configs/dqn.yaml
+  name: p4_0.1_dqn
+  cet: [none, exact]
+  seeds: [0, 1]
+  resource: mps
+  priority: 4
+  set: {p4: 0.1, env_steps: 3000000, eval_every: 500000}
+- config: configs/afterstate.yaml
+  name: p4_0.25_afterstate
+  cet: [none]
+  seeds: [0, 1]
+  resource: mps
+  priority: 5
+  set: {p4: 0.25, env_steps: 3000000, eval_every: 500000}
+- config: configs/ppo.yaml
+  name: p4_0.25_ppo
+  cet: [none]
+  seeds: [0, 1]
+  resource: mps
+  priority: 5
+  set: {p4: 0.25, env_steps: 5000000, eval_every: 500000}
+- config: configs/dqn.yaml
+  name: p4_0.25_dqn
+  cet: [none, exact]
+  seeds: [0, 1]
+  resource: mps
+  priority: 4
+  set: {p4: 0.25, env_steps: 3000000, eval_every: 500000}
+- config: configs/afterstate.yaml
+  name: p4_0.5_afterstate
+  cet: [none]
+  seeds: [0, 1]
+  resource: mps
+  priority: 5
+  set: {p4: 0.5, env_steps: 3000000, eval_every: 500000}
+- config: configs/ppo.yaml
+  name: p4_0.5_ppo
+  cet: [none]
+  seeds: [0, 1]
+  resource: mps
+  priority: 5
+  set: {p4: 0.5, env_steps: 5000000, eval_every: 500000}
+- config: configs/dqn.yaml
+  name: p4_0.5_dqn
+  cet: [none, exact]
+  seeds: [0, 1]
+  resource: mps
+  priority: 4
+  set: {p4: 0.5, env_steps: 3000000, eval_every: 500000}
+- config: configs/afterstate.yaml
+  name: p4_1.0_afterstate
+  cet: [none]
+  seeds: [0, 1]
+  resource: mps
+  priority: 5
+  set: {p4: 1.0, env_steps: 3000000, eval_every: 500000}
+- config: configs/ppo.yaml
+  name: p4_1.0_ppo
+  cet: [none]
+  seeds: [0, 1]
+  resource: mps
+  priority: 5
+  set: {p4: 1.0, env_steps: 5000000, eval_every: 500000}
+- config: configs/dqn.yaml
+  name: p4_1.0_dqn
+  cet: [none, exact]
+  seeds: [0, 1]
+  resource: mps
+  priority: 4
+  set: {p4: 1.0, env_steps: 3000000, eval_every: 500000}
+- config: configs/ntuple.yaml
+  name: rec_archive
+  cet: [none]
+  seeds: [0, 1, 2]
+  resource: cpu
+  priority: 8
+  set: {restart_mode: upgrade, upgrade_max: 0, alpha: 0.2, alpha_decay_at: '[0.5,0.75]', restart_p: 0.25, episodes: 500000, eval_at: '[1000,2000,5000,10000,20000,50000,100000,200000,300000,400000,500000]',
+    eval_games: 1000, final_games: 10000}
+- config: configs/ntuple.yaml
+  name: rec_swap2
+  cet: [none]
+  seeds: [0, 1, 2]
+  resource: cpu
+  priority: 8
+  set: {restart_mode: swap, perturb_k: 2, alpha: 0.2, alpha_decay_at: '[0.5,0.75]', restart_p: 0.25, episodes: 500000, eval_at: '[1000,2000,5000,10000,20000,50000,100000,200000,300000,400000,500000]', eval_games: 1000,
+    final_games: 10000}
+- config: configs/ntuple.yaml
+  name: rec_swap8
+  cet: [none]
+  seeds: [0, 1, 2]
+  resource: cpu
+  priority: 8
+  set: {restart_mode: swap, perturb_k: 8, alpha: 0.2, alpha_decay_at: '[0.5,0.75]', restart_p: 0.25, episodes: 500000, eval_at: '[1000,2000,5000,10000,20000,50000,100000,200000,300000,400000,500000]', eval_games: 1000,
+    final_games: 10000}
+- config: configs/ntuple.yaml
+  name: rec_breakcorner
+  cet: [none]
+  seeds: [0, 1, 2]
+  resource: cpu
+  priority: 8
+  set: {restart_mode: breakcorner, alpha: 0.2, alpha_decay_at: '[0.5,0.75]', restart_p: 0.25, episodes: 500000, eval_at: '[1000,2000,5000,10000,20000,50000,100000,200000,300000,400000,500000]', eval_games: 1000,
+    final_games: 10000}
+- config: configs/ntuple.yaml
+  name: rec_random3
+  cet: [none]
+  seeds: [0, 1, 2]
+  resource: cpu
+  priority: 8
+  set: {restart_mode: random_moves, perturb_k: 3, alpha: 0.2, alpha_decay_at: '[0.5,0.75]', restart_p: 0.25, episodes: 500000, eval_at: '[1000,2000,5000,10000,20000,50000,100000,200000,300000,400000,500000]',
+    eval_games: 1000, final_games: 10000}
+- config: configs/ntuple.yaml
+  name: rec_worst2
+  cet: [none]
+  seeds: [0, 1, 2]
+  resource: cpu
+  priority: 8
+  set: {restart_mode: worst_moves, perturb_k: 2, alpha: 0.2, alpha_decay_at: '[0.5,0.75]', restart_p: 0.25, episodes: 500000, eval_at: '[1000,2000,5000,10000,20000,50000,100000,200000,300000,400000,500000]',
+    eval_games: 1000, final_games: 10000}
+- config: configs/ntuple.yaml
+  name: steer_cet_adv0.05
+  cet: [k2]
+  seeds: [0, 1, 2]
+  resource: cpu
+  priority: 7
+  set: {alpha: 0.4, adv_spawn_p: 0.05, episodes: 500000, eval_at: '[1000,2000,5000,10000,20000,50000,100000,200000,300000,400000,500000]', eval_games: 1000, final_games: 10000}
+- config: configs/ntuple.yaml
+  name: steer_cet_adv0.2
+  cet: [k2]
+  seeds: [0, 1, 2]
+  resource: cpu
+  priority: 7
+  set: {alpha: 0.4, adv_spawn_p: 0.2, episodes: 500000, eval_at: '[1000,2000,5000,10000,20000,50000,100000,200000,300000,400000,500000]', eval_games: 1000, final_games: 10000}
+- config: configs/ntuple.yaml
+  name: steer_sampled_adv0.05
+  cet: [none]
+  seeds: [0, 1, 2]
+  resource: cpu
+  priority: 7
+  set: {alpha: 0.2, adv_spawn_p: 0.05, episodes: 500000, eval_at: '[1000,2000,5000,10000,20000,50000,100000,200000,300000,400000,500000]', eval_games: 1000, final_games: 10000}
+- config: configs/ntuple.yaml
+  name: tc_a1.0
+  cet: [none]
+  seeds: [0, 1, 2]
+  resource: cpu
+  priority: 6
+  set: {alpha: 1.0, tc: true, episodes: 500000, eval_at: '[1000,2000,5000,10000,20000,50000,100000,200000,300000,400000,500000]', eval_games: 1000, final_games: 10000}
+- config: configs/ntuple.yaml
+  name: tc_a0.5
+  cet: [none]
+  seeds: [0, 1, 2]
+  resource: cpu
+  priority: 6
+  set: {alpha: 0.5, tc: true, episodes: 500000, eval_at: '[1000,2000,5000,10000,20000,50000,100000,200000,300000,400000,500000]', eval_games: 1000, final_games: 10000}
+- config: configs/ntuple.yaml
+  name: tc_a1.0
+  cet: [k2]
+  seeds: [0, 1, 2]
+  resource: cpu
+  priority: 6
+  set: {alpha: 1.0, tc: true, episodes: 500000, eval_at: '[1000,2000,5000,10000,20000,50000,100000,200000,300000,400000,500000]', eval_games: 1000, final_games: 10000}
+- config: configs/ntuple.yaml
+  name: oi_50k
+  cet: [none]
+  seeds: [0, 1, 2]
+  resource: cpu
+  priority: 6
+  set: {alpha: 0.2, alpha_decay_at: '[0.5,0.75]', init: 50000, episodes: 500000, eval_at: '[1000,2000,5000,10000,20000,50000,100000,200000,300000,400000,500000]', eval_games: 1000, final_games: 10000}
+- config: configs/ntuple.yaml
+  name: oi_200k
+  cet: [none]
+  seeds: [0, 1, 2]
+  resource: cpu
+  priority: 6
+  set: {alpha: 0.2, alpha_decay_at: '[0.5,0.75]', init: 200000, episodes: 500000, eval_at: '[1000,2000,5000,10000,20000,50000,100000,200000,300000,400000,500000]', eval_games: 1000, final_games: 10000}

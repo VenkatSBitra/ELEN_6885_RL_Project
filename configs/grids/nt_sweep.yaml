@@ -1,0 +1,16 @@
+# n-tuple step-size x target-mode sweep (3 seeds; seed 0 of alpha != 0.1 is merged in from
+# the identical single-seed sweep in results/runs/ntuple_alpha once those runs finish).
+name: nt_sweep
+max_mps: 0
+max_cpu: 5
+jobs:
+  - {config: configs/ntuple.yaml, name: nt_a0.1, cet: [none, exact], seeds: [0, 1, 2], resource: cpu, priority: 5,
+     set: {alpha: 0.1, episodes: 150000, eval_every: 25000, eval_games: 500, final_games: 1000}}
+  - {config: configs/ntuple.yaml, name: nt_a0.4, cet: [none, exact], seeds: [1, 2], resource: cpu, priority: 5,
+     set: {alpha: 0.4, episodes: 150000, eval_every: 25000, eval_games: 500, final_games: 1000}}
+  - {config: configs/ntuple.yaml, name: nt_a0.2, cet: [none, exact], seeds: [1, 2], resource: cpu, priority: 4,
+     set: {alpha: 0.2, episodes: 150000, eval_every: 25000, eval_games: 500, final_games: 1000}}
+  - {config: configs/ntuple.yaml, name: nt_a0.8, cet: [none, exact], seeds: [1, 2], resource: cpu, priority: 3,
+     set: {alpha: 0.8, episodes: 150000, eval_every: 25000, eval_games: 500, final_games: 1000}}
+  - {config: configs/ntuple.yaml, name: nt_a0.05, cet: [none, exact], seeds: [1, 2], resource: cpu, priority: 2,
+     set: {alpha: 0.05, episodes: 150000, eval_every: 25000, eval_games: 500, final_games: 1000}}

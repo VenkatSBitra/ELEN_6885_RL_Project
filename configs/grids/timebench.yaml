@@ -1,0 +1,417 @@
+# One-hour time bench for Table 1 (2026-12-14). Every learning run trains for exactly one hour on the desktop
+# (RTX 5080 GPU for the deep algorithms, one CPU core for the n-tuple networks). Budget-relative schedules
+# (epsilon, step-size decay) follow the clock (clock_schedule), periodic evaluations do not count as training
+# time, and env_steps / episodes are only upper bounds. One deep run (GPU) and one n-tuple run (CPU) at a time:
+# GPU jobs slow each other down, and 4 n-tuple runs at once were about 25% slower each (memory contention).
+# Seed 0 of every algorithm first, then seeds 1, 2 (and 3, 4 for the 4x6 constant and decayed networks).
+# Rescoped on 2026-12-14 00:15 so everything ends by about 16:45: 3 seeds for every Table 1 algorithm, without the
+# afterstate CNN + 3 planes (appendix). The full plan is in claude/backup/timebench/timebench_full.yaml.
+name: timebench
+max_mps: 1
+max_cpu: 1
+jobs:
+- config: configs/ppo_gpu.yaml
+  name: ppo_gpu
+  cet:
+  - none
+  seeds:
+  - 0
+  resource: mps
+  priority: 100
+  set:
+    n_envs: 1024
+    rollout: 32
+    env_steps: 100000000000
+    eval_every: 25000000
+    wall_hours: 1.0
+    clock_schedule: true
+- config: configs/afterstate.yaml
+  name: afterstate
+  cet:
+  - none
+  seeds:
+  - 0
+  resource: mps
+  priority: 99
+  set:
+    env_steps: 10000000000
+    eval_every: 2500000
+    wall_hours: 1.0
+    clock_schedule: true
+- config: configs/ppo.yaml
+  name: ppo
+  cet:
+  - none
+  seeds:
+  - 0
+  resource: mps
+  priority: 98
+  set:
+    env_steps: 10000000000
+    eval_every: 15000000
+    wall_hours: 1.0
+    clock_schedule: true
+- config: configs/dqn.yaml
+  name: dqn
+  cet:
+  - none
+  seeds:
+  - 0
+  resource: mps
+  priority: 97
+  set:
+    env_steps: 10000000000
+    eval_every: 2500000
+    wall_hours: 1.0
+    clock_schedule: true
+- config: configs/ddqn_plus.yaml
+  name: ddqn_plus
+  cet:
+  - none
+  seeds:
+  - 0
+  resource: mps
+  priority: 96
+  set:
+    env_steps: 10000000000
+    eval_every: 2500000
+    wall_hours: 1.0
+    clock_schedule: true
+- config: configs/ppo_gpu.yaml
+  name: ppo_gpu
+  cet:
+  - none
+  seeds:
+  - 1
+  resource: mps
+  priority: 90
+  set:
+    n_envs: 1024
+    rollout: 32
+    env_steps: 100000000000
+    eval_every: 25000000
+    wall_hours: 1.0
+    clock_schedule: true
+- config: configs/afterstate.yaml
+  name: afterstate
+  cet:
+  - none
+  seeds:
+  - 1
+  resource: mps
+  priority: 89
+  set:
+    env_steps: 10000000000
+    eval_every: 2500000
+    wall_hours: 1.0
+    clock_schedule: true
+- config: configs/ppo.yaml
+  name: ppo
+  cet:
+  - none
+  seeds:
+  - 1
+  resource: mps
+  priority: 88
+  set:
+    env_steps: 10000000000
+    eval_every: 15000000
+    wall_hours: 1.0
+    clock_schedule: true
+- config: configs/dqn.yaml
+  name: dqn
+  cet:
+  - none
+  seeds:
+  - 1
+  resource: mps
+  priority: 87
+  set:
+    env_steps: 10000000000
+    eval_every: 2500000
+    wall_hours: 1.0
+    clock_schedule: true
+- config: configs/ddqn_plus.yaml
+  name: ddqn_plus
+  cet:
+  - none
+  seeds:
+  - 1
+  resource: mps
+  priority: 86
+  set:
+    env_steps: 10000000000
+    eval_every: 2500000
+    wall_hours: 1.0
+    clock_schedule: true
+- config: configs/ppo_gpu.yaml
+  name: ppo_gpu
+  cet:
+  - none
+  seeds:
+  - 2
+  resource: mps
+  priority: 80
+  set:
+    n_envs: 1024
+    rollout: 32
+    env_steps: 100000000000
+    eval_every: 25000000
+    wall_hours: 1.0
+    clock_schedule: true
+- config: configs/afterstate.yaml
+  name: afterstate
+  cet:
+  - none
+  seeds:
+  - 2
+  resource: mps
+  priority: 79
+  set:
+    env_steps: 10000000000
+    eval_every: 2500000
+    wall_hours: 1.0
+    clock_schedule: true
+- config: configs/ppo.yaml
+  name: ppo
+  cet:
+  - none
+  seeds:
+  - 2
+  resource: mps
+  priority: 78
+  set:
+    env_steps: 10000000000
+    eval_every: 15000000
+    wall_hours: 1.0
+    clock_schedule: true
+- config: configs/dqn.yaml
+  name: dqn
+  cet:
+  - none
+  seeds:
+  - 2
+  resource: mps
+  priority: 77
+  set:
+    env_steps: 10000000000
+    eval_every: 2500000
+    wall_hours: 1.0
+    clock_schedule: true
+- config: configs/ddqn_plus.yaml
+  name: ddqn_plus
+  cet:
+  - none
+  seeds:
+  - 2
+  resource: mps
+  priority: 76
+  set:
+    env_steps: 10000000000
+    eval_every: 2500000
+    wall_hours: 1.0
+    clock_schedule: true
+- config: configs/ntuple.yaml
+  name: nt_const
+  cet:
+  - none
+  seeds:
+  - 0
+  resource: cpu
+  priority: 100
+  set:
+    alpha: 0.2
+    episodes: 1000000000
+    eval_at: '[1000,2000,5000,10000,20000,50000,100000,150000,200000,300000,400000,500000,600000,800000,1000000,1200000,1500000,2000000,2500000,3000000]'
+    eval_games: 1000
+    final_games: 10000
+    wall_hours: 1.0
+    clock_schedule: true
+- config: configs/ntuple.yaml
+  name: nt_decay
+  cet:
+  - none
+  seeds:
+  - 0
+  resource: cpu
+  priority: 99
+  set:
+    alpha: 0.2
+    alpha_decay_at: '[0.5,0.75]'
+    episodes: 1000000000
+    eval_at: '[1000,2000,5000,10000,20000,50000,100000,150000,200000,300000,400000,500000,600000,800000,1000000,1200000,1500000,2000000,2500000,3000000]'
+    eval_games: 1000
+    final_games: 10000
+    wall_hours: 1.0
+    clock_schedule: true
+- config: configs/ntuple.yaml
+  name: nt_tc
+  cet:
+  - none
+  seeds:
+  - 0
+  resource: cpu
+  priority: 98
+  set:
+    alpha: 1.0
+    tc: true
+    episodes: 1000000000
+    eval_at: '[1000,2000,5000,10000,20000,50000,100000,150000,200000,300000,400000,500000,600000,800000,1000000,1200000,1500000,2000000,2500000,3000000]'
+    eval_games: 1000
+    final_games: 10000
+    wall_hours: 1.0
+    clock_schedule: true
+- config: configs/ntuple.yaml
+  name: nt_8x6_tc
+  cet:
+  - none
+  seeds:
+  - 0
+  resource: cpu
+  priority: 97
+  set:
+    patterns: 8x6
+    alpha: 1.0
+    tc: true
+    episodes: 1000000000
+    eval_at: '[1000,2000,5000,10000,20000,50000,100000,150000,200000,300000,400000,500000,600000,800000,1000000,1200000,1500000,2000000,2500000,3000000]'
+    eval_games: 1000
+    final_games: 10000
+    wall_hours: 1.0
+    clock_schedule: true
+- config: configs/ntuple.yaml
+  name: nt_const
+  cet:
+  - none
+  seeds:
+  - 1
+  resource: cpu
+  priority: 90
+  set:
+    alpha: 0.2
+    episodes: 1000000000
+    eval_at: '[1000,2000,5000,10000,20000,50000,100000,150000,200000,300000,400000,500000,600000,800000,1000000,1200000,1500000,2000000,2500000,3000000]'
+    eval_games: 1000
+    final_games: 10000
+    wall_hours: 1.0
+    clock_schedule: true
+- config: configs/ntuple.yaml
+  name: nt_decay
+  cet:
+  - none
+  seeds:
+  - 1
+  resource: cpu
+  priority: 89
+  set:
+    alpha: 0.2
+    alpha_decay_at: '[0.5,0.75]'
+    episodes: 1000000000
+    eval_at: '[1000,2000,5000,10000,20000,50000,100000,150000,200000,300000,400000,500000,600000,800000,1000000,1200000,1500000,2000000,2500000,3000000]'
+    eval_games: 1000
+    final_games: 10000
+    wall_hours: 1.0
+    clock_schedule: true
+- config: configs/ntuple.yaml
+  name: nt_tc
+  cet:
+  - none
+  seeds:
+  - 1
+  resource: cpu
+  priority: 88
+  set:
+    alpha: 1.0
+    tc: true
+    episodes: 1000000000
+    eval_at: '[1000,2000,5000,10000,20000,50000,100000,150000,200000,300000,400000,500000,600000,800000,1000000,1200000,1500000,2000000,2500000,3000000]'
+    eval_games: 1000
+    final_games: 10000
+    wall_hours: 1.0
+    clock_schedule: true
+- config: configs/ntuple.yaml
+  name: nt_8x6_tc
+  cet:
+  - none
+  seeds:
+  - 1
+  resource: cpu
+  priority: 87
+  set:
+    patterns: 8x6
+    alpha: 1.0
+    tc: true
+    episodes: 1000000000
+    eval_at: '[1000,2000,5000,10000,20000,50000,100000,150000,200000,300000,400000,500000,600000,800000,1000000,1200000,1500000,2000000,2500000,3000000]'
+    eval_games: 1000
+    final_games: 10000
+    wall_hours: 1.0
+    clock_schedule: true
+- config: configs/ntuple.yaml
+  name: nt_const
+  cet:
+  - none
+  seeds:
+  - 2
+  resource: cpu
+  priority: 80
+  set:
+    alpha: 0.2
+    episodes: 1000000000
+    eval_at: '[1000,2000,5000,10000,20000,50000,100000,150000,200000,300000,400000,500000,600000,800000,1000000,1200000,1500000,2000000,2500000,3000000]'
+    eval_games: 1000
+    final_games: 10000
+    wall_hours: 1.0
+    clock_schedule: true
+- config: configs/ntuple.yaml
+  name: nt_decay
+  cet:
+  - none
+  seeds:
+  - 2
+  resource: cpu
+  priority: 79
+  set:
+    alpha: 0.2
+    alpha_decay_at: '[0.5,0.75]'
+    episodes: 1000000000
+    eval_at: '[1000,2000,5000,10000,20000,50000,100000,150000,200000,300000,400000,500000,600000,800000,1000000,1200000,1500000,2000000,2500000,3000000]'
+    eval_games: 1000
+    final_games: 10000
+    wall_hours: 1.0
+    clock_schedule: true
+- config: configs/ntuple.yaml
+  name: nt_tc
+  cet:
+  - none
+  seeds:
+  - 2
+  resource: cpu
+  priority: 78
+  set:
+    alpha: 1.0
+    tc: true
+    episodes: 1000000000
+    eval_at: '[1000,2000,5000,10000,20000,50000,100000,150000,200000,300000,400000,500000,600000,800000,1000000,1200000,1500000,2000000,2500000,3000000]'
+    eval_games: 1000
+    final_games: 10000
+    wall_hours: 1.0
+    clock_schedule: true
+- config: configs/ntuple.yaml
+  name: nt_8x6_tc
+  cet:
+  - none
+  seeds:
+  - 2
+  resource: cpu
+  priority: 77
+  set:
+    patterns: 8x6
+    alpha: 1.0
+    tc: true
+    episodes: 1000000000
+    eval_at: '[1000,2000,5000,10000,20000,50000,100000,150000,200000,300000,400000,500000,600000,800000,1000000,1200000,1500000,2000000,2500000,3000000]'
+    eval_games: 1000
+    final_games: 10000
+    wall_hours: 1.0
+    clock_schedule: true
